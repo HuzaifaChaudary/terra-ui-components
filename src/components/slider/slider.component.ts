@@ -386,10 +386,14 @@ export default class TerraSlider extends TerraElement {
             this.currentStartValue = min
             this.currentEndValue = max
             this.hasBeenManipulated = false
+            this.emit('terra-slider-change', {
+                detail: { startValue: min, endValue: max },
+            })
         } else {
             this.slider.noUiSlider.set([min])
             this.currentValue = min
             this.hasBeenManipulated = false
+            this.emit('terra-slider-change', { detail: { value: min } })
         }
 
         this.requestUpdate()
